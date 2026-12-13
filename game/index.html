@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Deep — 12 lantern-lit mazes: brass keys, iron doors, moon shards, sentry patrols, portals, chalk marks and a map that fills as you walk</title>
+<meta name="description" content="Lantern Deep is a complete offline maze game: 12 hand-tuned lantern-lit mazes with keys and locked doors, moon-shard collecting, patrolling sentries, portal pairs, lantern oil, checkpoints, chalk marks, click-to-walk pathfinding, a minimap that fills as you explore, timed and step-counted runs, star ratings and three difficulties.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='28' y='18' width='44' height='64' rx='12' fill='%23ffb63d' stroke='%238a5a14' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%23fff3c4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand"><span id="brand-lamp" aria-hidden="true"></span><span id="brand-name">LANTERN&nbsp;DEEP</span></div>
+    <div id="objective" role="status">Find the brass key, gather the moon shards, reach the EXIT.</div>
+    <div id="stats" aria-label="Run statistics">
+      <span class="stat" title="Level">Lv <b id="st-level">1/12</b></span>
+      <span class="stat" title="Time">⏱ <b id="st-time">0:00</b></span>
+      <span class="stat" title="Steps">👣 <b id="st-steps">0</b></span>
+      <span class="stat" title="Brass keys">🗝 <b id="st-keys">0</b></span>
+      <span class="stat" title="Moon shards">☾ <b id="st-shards">0/0</b></span>
+      <span class="stat" title="Hearts">♥ <b id="st-hearts">3</b></span>
+      <span class="stat oil" title="Lantern oil">🛢 <span id="oilbar"><span id="oilfill"></span></span></span>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="920" height="600" role="img"
+        aria-label="The maze. Move the lantern keeper with arrow keys or WASD, or click a corridor to walk there."></canvas>
+
+      <div id="overlay" hidden>
+        <div id="overlay-card">
+          <h1 id="ov-title">Lantern Deep</h1>
+          <p id="ov-sub"></p>
+          <div id="ov-body"></div>
+          <div id="ov-actions"></div>
+        </div>
+      </div>
+
+      <div id="toast" aria-hidden="true"></div>
+    </section>
+
+    <aside id="panel">
+      <div class="panel-box">
+        <h2>Map <span class="dim">— fills as you walk</span></h2>
+        <canvas id="minimap" width="268" height="138" role="img" aria-label="Minimap of explored corridors"></canvas>
+        <div id="map-note"><span id="map-pct">0% charted</span> · <span class="dot dot-exit"></span>EXIT <span class="dot dot-key"></span>key <span class="dot dot-shard"></span>shard <span class="dot dot-you"></span>you</div>
+      </div>
+
+      <div class="panel-box">
+        <h2>Legend</h2>
+        <ul id="legend">
+          <li><span class="lg lg-key">🗝</span> key &amp; iron door</li>
+          <li><span class="lg lg-shard">☾</span> shards → EXIT</li>
+          <li><span class="lg lg-sentry">👁</span> sentry patrol</li>
+          <li><span class="lg lg-portal">◎</span> portal pair</li>
+          <li><span class="lg lg-oil">🛢</span> lantern oil</li>
+          <li><span class="lg lg-check">🏮</span> checkpoint</li>
+        </ul>
+      </div>
+
+      <div class="panel-box">
+        <h2>Controls</h2>
+        <div id="btnrow">
+          <button id="btn-pause" type="button">⏸ Pause <kbd>P</kbd></button>
+          <button id="btn-mute" type="button">🔊 Sound <kbd>M</kbd></button>
+          <button id="btn-restart" type="button">↺ Restart <kbd>R</kbd></button>
+          <button id="btn-chalk" type="button">✕ Chalk <kbd>Space</kbd></button>
+          <button id="btn-help" type="button">? Help <kbd>H</kbd></button>
+          <button id="btn-menu" type="button">☰ Levels</button>
+        </div>
+        <p class="dim small">Arrows / WASD move · click a corridor to auto-walk · Shift = hurry</p>
+        <div id="pad" aria-label="Touch direction pad">
+          <span></span><button type="button" data-dir="0,-1" aria-label="Move up">▲</button><span></span>
+          <button type="button" data-dir="-1,0" aria-label="Move left">◀</button>
+          <button type="button" data-dir="0,1" aria-label="Move down">▼</button>
+          <button type="button" data-dir="1,0" aria-label="Move right">▶</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <p id="live" class="sr-only" aria-live="polite"></p>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
