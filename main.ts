@@ -12,6 +12,10 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
+// Lantern Deep entrypoint: hand the offline twelve-maze game and its screenshots to the judge.
+const entryName = 'Lantern Deep';
+console.log(`${entryName}: preparing dossier`);
+
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
